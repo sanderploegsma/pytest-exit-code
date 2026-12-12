@@ -26,6 +26,16 @@ So:
 Pytest keeps its native exit code for interrupted sessions, internal errors, and usage errors.
 With `--continue-on-collection-errors`, collection errors set the errored bit.
 
+Use `--exit-code-skip-path` to count skips only in selected files or directories:
+
+```sh
+pytest --exit-code-skip-path=tests/integration
+```
+
+Paths are relative to the pytest root directory unless absolute. Repeat the
+option to include multiple paths. The filter applies to skips during collection
+and test execution. Other outcome flags are unaffected.
+
 ## Installation
 
 ```sh
